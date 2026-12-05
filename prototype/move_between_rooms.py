@@ -1,22 +1,41 @@
-"""Module Six Milestone starter for the simplified movement prototype."""
+"""Module Six Milestone: Moving Between Rooms"""
 
-# A dictionary for the simplified dragon text game.
-# The dictionary links a room to other rooms.
+# Dictionary connecting the rooms.
 rooms = {
     "Great Hall": {"south": "Bedroom"},
     "Bedroom": {"north": "Great Hall", "east": "Cellar"},
-    "Cellar": {"west": "Bedroom"},
+    "Cellar": {"west": "Bedroom"}
 }
 
+# Set the player's starting room.
+current_room = "Great Hall"
 
-# TODO: Set the player's starting room for the simplified prototype.
+# Create the gameplay loop.
+while current_room != "exit":
 
-# TODO: Create the gameplay loop required by the milestone.
-# Within the loop, complete the required behavior in small steps:
-#   1. Display the current room.
-#   2. Prompt for a movement command or "exit".
-#   3. Branch for a valid move, exit, or invalid input.
-#   4. Update the room only after a valid movement command.
-#   5. Continue until the required exit condition is reached.
+    print("\nYou are currently in the", current_room)
 
-# TODO: Run and debug all milestone cases in prototype/README.md.
+    # Ask the player for a command.
+    command = input(
+        "Enter a direction (north, south, east, west) or exit: "
+    ).strip().lower()
+
+    # Check whether the player wants to exit.
+    if command == "exit":
+        current_room = "exit"
+        print("Thanks for playing!")
+
+    # Check for an invalid command.
+    elif command not in ["north", "south", "east", "west"]:
+        print("Invalid command. Please enter a direction or exit.")
+
+    # Check whether the requested direction is available.
+    elif command in rooms[current_room]:
+        current_room = rooms[current_room][command]
+        print("You moved to the", current_room)
+
+    # Handle an unavailable direction.
+    else:
+        print("You cannot go that way!")
+
+print("Game ended.")
